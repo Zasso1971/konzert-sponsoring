@@ -1,5 +1,0 @@
-CREATE TABLE IF NOT EXISTS settings (id integer PRIMARY KEY DEFAULT 1 CHECK(id=1), title text NOT NULL DEFAULT 'Song-Sponsoring', subtitle text NOT NULL DEFAULT 'Konzert im April', currency varchar(8) NOT NULL DEFAULT 'CHF');
-INSERT INTO settings(id) VALUES(1) ON CONFLICT DO NOTHING;
-CREATE TABLE IF NOT EXISTS songs (id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, title varchar(180) NOT NULL, price numeric(12,2) NOT NULL DEFAULT 250 CHECK(price>=0), sort_order integer NOT NULL DEFAULT 0, reserved_at timestamptz);
-CREATE TABLE IF NOT EXISTS reservations (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, song_id integer NOT NULL UNIQUE REFERENCES songs(id) ON DELETE RESTRICT, sponsor_name varchar(180) NOT NULL, email varchar(240) NOT NULL, street varchar(240) NOT NULL, postal_code varchar(30) NOT NULL, city varchar(120) NOT NULL, country varchar(100) NOT NULL, note varchar(1200), created_at timestamptz NOT NULL DEFAULT now());
-INSERT INTO songs(title,sort_order) SELECT 'Song ' || lpad(i::text,2,'0'),i FROM generate_series(1,14) AS i WHERE NOT EXISTS(SELECT 1 FROM songs);
